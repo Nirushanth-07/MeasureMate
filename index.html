@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeasureMate — Premium Multi-Category Measurement Converter</title>
+    <meta name="description" content="MeasureMate is a high-fidelity, interactive, and beautifully designed web measurement converter. Convert distance, weight, temperature, area, volume, speed, time, and data storage in real-time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob-container">
+        <div class="glow-blob blob-purple"></div>
+        <div class="glow-blob blob-cyan"></div>
+        <div class="glow-blob blob-orange"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <header class="app-header animate-fade-in">
+            <h1 class="logo-text">MEASURE<span class="gradient-text">MATE</span></h1>
+            <p class="tagline">Sleek. Instant. Precise. Dynamic unit transformations.</p>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <section class="category-panel card glass animate-slide-up" aria-label="Measurement Categories">
+                <h2 class="section-title">Select Category</h2>
+                <div class="category-grid" id="category-selector-grid">
+                    <button class="category-btn active" data-category="length" id="btn-cat-length" aria-pressed="true">
+                        <div class="icon-wrapper purple-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.3 15.3a2.82 2.82 0 0 1 0 4c-1 1-2.5 1-3.5 0L2.8 4.3a2.82 2.82 0 0 1 0-4c1-1 2.5-1 3.5 0Z"/>
+                                <path d="m16 8 2 2M12 12l2 2M8 16l2 2"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Length</span>
+                            <span class="btn-desc">km, m, cm, mi, ft...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="weight" id="btn-cat-weight" aria-pressed="false">
+                        <div class="icon-wrapper cyan-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="5" r="3"/>
+                                <path d="M12 8v13M5 14h14M3 21h18"/>
+                                <path d="M6 14c0 3.3 2.7 6 6 6s6-2.7 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Weight & Mass</span>
+                            <span class="btn-desc">kg, g, lbs, oz, st...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="temperature" id="btn-cat-temperature" aria-pressed="false">
+                        <div class="icon-wrapper orange-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                                <path d="M12 9h4M12 12h2M12 6h3"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Temperature</span>
+                            <span class="btn-desc">°C, °F, Kelvin</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="area" id="btn-cat-area" aria-pressed="false">
+                        <div class="icon-wrapper purple-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Area</span>
+                            <span class="btn-desc">m², km², acre, ha...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="volume" id="btn-cat-volume" aria-pressed="false">
+                        <div class="icon-wrapper cyan-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 3h16M4 21h16M6 3v18M18 3v18"/>
+                                <path d="M6 12h12M6 8h12M6 16h12"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Volume</span>
+                            <span class="btn-desc">L, mL, gal, cup, m³...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="data" id="btn-cat-data" aria-pressed="false">
+                        <div class="icon-wrapper orange-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
+                                <path d="M2 9h20M2 15h20M6 6h.01M6 12h.01M6 18h.01"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Data Storage</span>
+                            <span class="btn-desc">TB, GB, MB, KB, B...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="speed" id="btn-cat-speed" aria-pressed="false">
+                        <div class="icon-wrapper purple-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2M16 4h.01M8 4h.01"/>
+                                <path d="M12 2a10 10 0 0 0-8 4"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Speed</span>
+                            <span class="btn-desc">m/s, km/h, mph, knot...</span>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="time" id="btn-cat-time" aria-pressed="false">
+                        <div class="icon-wrapper cyan-glow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="btn-info">
+                            <span class="btn-title">Time</span>
+                            <span class="btn-desc">yr, wk, d, hr, min, s</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <div class="workspace-panel flex-column animate-slide-up delay-1">
+                
+                <section class="converter-box card glass flex-column" aria-label="Converter Controls">
+                    <div class="converter-title-row">
+                        <h2 class="section-title" id="current-category-label">Length Converter</h2>
+                        <span class="badge" id="category-badge">Length</span>
+                    </div>
+
+                    <div class="converter-row">
+                        <div class="input-block">
+                            <label for="val-from" class="input-label">From</label>
+                            <div class="input-glow-wrapper">
+                                <input type="number" id="val-from" class="unit-input" value="1" placeholder="0" autocomplete="off">
+                                <button class="btn-action btn-copy" id="btn-copy-from" title="Copy input value" aria-label="Copy input value">
+                                    <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <span class="tooltip">Copied!</span>
+                                </button>
+                            </div>
+                            <div class="select-glow-wrapper">
+                                <select id="unit-from" class="unit-select" aria-label="From Unit Selector"></select>
+                            </div>
+                            <span class="unit-fullname" id="fullname-from">Kilometers</span>
+                        </div>
+
+                        <div class="swap-divider">
+                            <button id="btn-swap" class="btn-swap-circle" title="Swap Units" aria-label="Swap Units">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="input-block">
+                            <label for="val-to" class="input-label">To</label>
+                            <div class="input-glow-wrapper">
+                                <input type="number" id="val-to" class="unit-input" placeholder="0" autocomplete="off">
+                                <button class="btn-action btn-copy" id="btn-copy-to" title="Copy converted value" aria-label="Copy converted value">
+                                    <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <span class="tooltip">Copied!</span>
+                                </button>
+                            </div>
+                            <div class="select-glow-wrapper">
+                                <select id="unit-to" class="unit-select" aria-label="To Unit Selector"></select>
+                            </div>
+                            <span class="unit-fullname" id="fullname-to">Meters</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="formula-box card glass animate-slide-up delay-2" aria-label="Mathematical formula breakdown">
+                    <div class="formula-header">
+                        <div class="formula-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5c0-.8.7-1.5 1.5-1.5H20M4 4.5c0-.8.7-1.5 1.5-1.5H20M4 4.5V19.5M20 3v18"/>
+                                <path d="M10 8h4M12 6v6"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-subtitle">Formula Breakdown</h3>
+                    </div>
+                    <div class="formula-body">
+                        <p class="formula-text" id="formula-math-display">1 km = 1,000 m</p>
+                        <p class="formula-explanation" id="formula-text-display">To convert Kilometers to Meters, multiply the length value by 1000.</p>
+                    </div>
+                </section>
+
+                <section class="history-box card glass flex-column animate-slide-up delay-3" aria-label="Conversion History">
+                    <div class="history-header">
+                        <div class="history-title-wrapper">
+                            <svg class="history-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <h3 class="card-subtitle">Recent Conversions</h3>
+                        </div>
+                        <button class="btn-text btn-clear-history" id="btn-clear-history">Clear History</button>
+                    </div>
+                    <div class="history-list-wrapper">
+                        <ul class="history-list" id="history-container">
+                            <li class="history-empty">Your recent conversions will appear here.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer class="app-footer animate-fade-in delay-4">
+            <p>MeasureMate &copy; 2026. Made with premium visual design details.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
